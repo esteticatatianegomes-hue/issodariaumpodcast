@@ -74,4 +74,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 5. Menu Mobile Drawer Toggle
+    const menuOpenBtn = document.getElementById('mobile-menu-open');
+    const menuCloseBtn = document.getElementById('mobile-menu-close');
+    const navOverlay = document.getElementById('mobile-nav-overlay');
+    const navDrawer = document.getElementById('mobile-nav-drawer');
+
+    function toggleMobileMenu(open) {
+        if (!navDrawer || !navOverlay) return;
+        if (open) {
+            navDrawer.classList.add('active');
+            navOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        } else {
+            navDrawer.classList.remove('active');
+            navOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    if (menuOpenBtn) menuOpenBtn.addEventListener('click', () => toggleMobileMenu(true));
+    if (menuCloseBtn) menuCloseBtn.addEventListener('click', () => toggleMobileMenu(false));
+    if (navOverlay) navOverlay.addEventListener('click', () => toggleMobileMenu(false));
+
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+    });
 });
